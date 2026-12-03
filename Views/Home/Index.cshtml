@@ -1,112 +1,165 @@
-﻿<!-- Integrar na página  -->
-@model List<projetoNovo.Models.Produto>
+﻿@model List<projetoNovo.Models.Produto>
 
 @{
     ViewData["Title"] = "Início";
+    var termoPesquisa = Context.Request.Query["termo"].ToString();
+    var verTodos = string.Equals(Context.Request.Query["verTodos"].ToString(), "true", StringComparison.OrdinalIgnoreCase);
+    var temPesquisa = !string.IsNullOrWhiteSpace(termoPesquisa);
+    var mostrarListaNoTopo = temPesquisa || verTodos;
 }
 
-<!-- Conteúdo principal -->
-<img
-    src="/imagens/Mulheres na Tecnologia_ Inovar e Inspirar.png"
-    alt="Mulheres a trabalhar na área das tecnologias de informação"
-    class="imagem-principal"
-/>
+<div class="container my-4">
 
-<section class="hero text-center">
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-10 col-lg-8">
+            <form method="get" class="input-group shadow-sm">
+                <input type="text" name="termo" value="@termoPesquisa" placeholder="Pesquisar produto..."
+                       aria-label="Pesquisar produto" class="form-control form-control-lg" />
+                <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                    Pesquisar
+                </button>
+                <a asp-action="Index" asp-route-verTodos="true"
+                   class="btn btn-outline-primary d-flex align-items-center fw-semibold">
+                    Ver toda a lista
+                </a>
+                @if (mostrarListaNoTopo)
+                {
+                    <a asp-action="Index" class="btn btn-outline-secondary d-flex align-items-center">
+                        Limpar
+                    </a>
+                }
+            </form>
+        </div>
+    </div>
 
-    <div class="container">
+    @if (mostrarListaNoTopo)
+    {
+        <section class="top-products-box mb-5 shadow-sm">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h2 class="h4 fw-bold mb-0">
+                    @if (temPesquisa)
+                    {
+                        <span>Resultados para "@termoPesquisa"</span>
+                    }
+                    else
+                    {
+                        <span>Lista Completa de Produtos</span>
+                    }
+                </h2>
+                <div class="d-flex gap-2">
+                    <a asp-controller="Home" asp-action="Criar" class="btn btn-sm btn-success fw-semibold">
+                        + Novo Produto
+                    </a>
+                    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                        Fechar 
+                    </a>
+                </div>
+            </div>
 
-        <h1>Mulheres na Tecnologia</h1>
+            @if (Model != null && Model.Any())
+            {
+                <div class="row g-4">
+                    @foreach (var produto in Model)
+                    {
+                        <div class="col-sm-6 col-md-4">
+                            <div class="card product-card h-100 p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h3 class="h5 fw-bold mb-0">@produto.Nome</h3>
+                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">
+                                        @produto.Id
+                                    </span>
+                                </div>
 
-        <h2>O talento não tem género.</h2>
+                                <p class="price-badge mt-auto pt-3 mb-3">
+                                    @produto.Preco.ToString("0.00") €
+                                </p>
 
-        <p>
-            Conhece as mulheres que marcaram a história
-            da tecnologia e que continuam a transformar
-            o mundo digital.
+                                <div class="d-flex gap-2 border-top pt-3">
+                                    <a asp-controller="Home" asp-action="Editar" asp-route-id="@produto.Id"
+                                       class="btn btn-sm btn-outline-primary flex-fill">
+                                        Editar
+                                    </a>
+
+                                    <a asp-controller="Home" asp-action="Apagar" asp-route-id="@produto.Id"
+                                       class="btn btn-sm btn-outline-danger flex-fill">
+                                        Apagar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center mb-0">
+                    @if (temPesquisa)
+                    {
+                        <span>Nenhum produto encontrado para "<strong>@termoPesquisa</strong>".</span>
+                    }
+                    else
+                    {
+                        <span>Nenhum produto disponível de momento.</span>
+                    }
+                </div>
+            }
+        </section>
+    }
+
+    <!-- Hero / Conteúdo principal -->
+    <section class="hero-section text-center mb-5">
+        <div class="row align-items-center g-4 text-lg-start p-3">
+            <div class="col-lg-7">
+                
+                <h1 class="display-4 fw-bold mb-2">Mulheres na Tecnologia</h1>
+                <h2 class="h4 fw-normal text-info mb-3">O talento não tem género.</h2>
+                <p class="lead mb-4 text-light">
+                    Conhece as mulheres que marcaram a história da tecnologia e que continuam
+                    a transformar o mundo digital.
+                </p>
+                <a asp-controller="Home" asp-action="Mulheres" class="btn btn-light btn-lg fw-semibold px-4">
+                    Conhecer mulheres inspiradoras
+                </a>
+            </div>
+
+            <div class="col-lg-5">
+                <img src="/imagens/Mulheres na Tecnologia_ Inovar e Inspirar.png"
+                     alt="Mulheres a trabalhar na área das tecnologias de informação" class="hero-img" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de apresentação -->
+    <section class="my-5 py-2">
+        <h2 class="text-center fw-bold mb-4">
+            Porque são importantes as mulheres na TI?
+        </h2>
+
+        <p class="intro-text text-center">
+            As mulheres desempenham um papel fundamental na evolução das Tecnologias de Informação.
+            Ao longo da história, contribuíram para a programação, a informática, a inteligência
+            artificial e muitas outras áreas.
         </p>
 
-        <a asp-controller="Home"
-           asp-action="Mulheres"
-           class="btn btn-primary">
-            Conhecer mulheres inspiradoras
-        </a>
+        <p class="intro-text text-center">
+            Este website pretende dar visibilidade aos seus contributos, celebrar as suas conquistas
+            e incentivar mais mulheres a explorar o mundo da tecnologia.
+        </p>
+    </section>
 
-    </div>
+    <!-- Secção de destaque -->
+    <section class="my-5">
+        <div class="cta-banner text-center shadow-sm">
+            <h2 class="fw-bold mb-3">O teu futuro também pode ser tecnológico!</h2>
 
-</section>
+            <p id="mensagem" class="lead mb-4">
+                A tecnologia precisa de novas ideias e talentos.
+            </p>
 
-<!-- Secção de apresentação -->
-<section class="container my-5">
+            <button type="button" id="btnDescobre" class="btn btn-light btn-lg fw-semibold px-4">
+                Descobre mais
+            </button>
+        </div>
+    </section>
 
-    <h2 class="text-center mb-4">
-        Porque são importantes as mulheres na TI?
-    </h2>
-
-    <p class="intro-text">
-        As mulheres desempenham um papel fundamental
-        na evolução das Tecnologias de Informação.
-        Ao longo da história, contribuíram para a
-        programação, a informática, a inteligência
-        artificial e muitas outras áreas.
-    </p>
-
-    <p class="intro-text">
-        Este website pretende dar visibilidade aos
-        seus contributos, celebrar as suas conquistas
-        e incentivar mais mulheres a explorar o mundo
-        da tecnologia.
-    </p>
-
-</section>
-
-<!-- Secção de destaque -->
-<section style="background-color: #142d4e;
-                color: white;
-                padding: 50px;
-                text-align: center;
-                margin: 30px;">
-
-    <h2>O teu futuro também pode ser tecnológico!</h2>
-
-    <p id="mensagem">
-        A tecnologia precisa de novas ideias e talentos.
-    </p>
-
-    <button type="button"
-            id="btnDescobre"
-            class="btn btn-primary">
-        Descobre mais
-    </button>
-
-</section>
-
-<!-- Lista de produtos -->
-<section class="container my-5">
-
-    <h2 class="text-center mb-4">
-        Lista de Produtos
-    </h2>
-
-    <div class="row">
-
-        @foreach (var produto in Model)
-        {
-            <div class="col-md-4 mb-3">
-
-                <div class="card p-3">
-
-                    <h3>@produto.Nome</h3>
-
-                    <p> @produto.Id</p>
-
-                    <p>Preço: @produto.Preco €</p>
-
-                </div>
-
-            </div>
-        }
-
-    </div>
-
-</section>
+</div>

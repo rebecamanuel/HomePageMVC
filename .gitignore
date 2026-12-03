@@ -1,0 +1,10 @@
+# Pastas de compilação do .NET
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# Ficheiros temporários
+*.user
+*.suo

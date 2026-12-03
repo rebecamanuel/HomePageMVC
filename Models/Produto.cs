@@ -10,6 +10,8 @@ public class Produto
 
      public decimal Preco {get; set;}
 
+     public Produto() { }
+
      public Produto(string nome, int id, decimal preco)
      {
       Nome=nome;
