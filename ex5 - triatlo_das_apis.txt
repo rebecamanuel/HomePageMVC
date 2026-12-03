@@ -1,0 +1,203 @@
+﻿========================================================================
+IEFP - Linguagens de Programação - Programação .NET 
+MÓDULO: Programação ASP.NET Core MVC
+EXERCÍCIO PRÁTICO: O TRIATLO DAS APIs
+========================================================================
+
+
+
+
+INSTRUÇÕES DE ENTREGA:
+1. Para cada uma das perguntas abaixo, deves executar pedidos (Requests) HTTP conforme necessário.
+2. Neste ficheiro de texto (".txt") deves preencher as respostas de acordo com os pedidos que fizeres e as respostas devolvidas.
+
+
+
+
+NOME DO ALUNO: Rebeca Manuel
+DATA: 03/12/2026
+
+
+
+
+========================================================================
+FASE 1: JSONPlaceholder
+URL base para os pedidos: https://jsonplaceholder.typicode.com
+Documentação: https://jsonplaceholder.typicode.com/guide
+========================================================================
+
+
+1.1. Faz um pedido para obter os dados do utilizador com o ID 1:
+Qual é o URL que usaste?
+RESPOSTA: https://jsonplaceholder.typicode.com/users/1
+Qual é o endereço de email do utilizador?
+RESPOSTA: Sincere@april.biz
+
+
+1.2. Faz um pedido para obter a lista completa de publicações:
+Qual é o URL que usaste?
+RESPOSTA: https://jsonplaceholder.typicode.com/posts
+Qual é o “Method” que usaste?
+RESPOSTA: GET
+Quantos posts existem no total?
+RESPOSTA: 100
+Qual é o título da primeira publicação da lista?
+RESPOSTA: sunt aut facere repellat provident occaecati excepturi optio reprehenderit
+
+
+1.3. Faz um pedido que filtre dados através de parâmetros de pesquisa (Query Parameters) de forma a obter apenas as publicações que pertencem ao utilizador com o ID 2:
+Qual é o URL que usaste?
+RESPOSTA: https://jsonplaceholder.typicode.com/posts?userId=2
+Quantas publicações pertencem especificamente a este utilizador?
+RESPOSTA: 10
+
+
+1.4. Tenta obter os dados de um post inexistente, utilizando o ID 0:
+Qual é o URL que usaste?
+RESPOSTA: https://jsonplaceholder.typicode.com/posts/0
+Qual é o Status Code HTTP devolvido?
+RESPOSTA: 404 Not Found
+
+
+1.5. Tenta criar uma nova publicação:
+Qual é o URL que usaste?
+RESPOSTA: https://jsonplaceholder.typicode.com/posts
+Qual é o “Method” que usaste?
+RESPOSTA: POST
+Qual é o Status Code recebido?
+RESPOSTA: 201 Created
+
+
+1.6. Faz um pedido para atualizar completamente a publicação com o ID 1:
+Qual é o URL que usaste?
+RESPOSTA: https://jsonplaceholder.typicode.com/posts/1
+Qual é o “Method” que usaste?
+RESPOSTA: PUT
+
+
+1.7. Faz um pedido para atualizar parcialmente a publicação com o ID 2, modificando apenas o campo do título:
+Qual é o URL que usaste?
+RESPOSTA: https://jsonplaceholder.typicode.com/posts/2
+Qual é o “Method” que usaste?
+RESPOSTA: PATCH
+
+
+1.8. Executa um pedido para eliminar a publicação com o ID 3:
+Qual é o URL que usaste?
+RESPOSTA: https://jsonplaceholder.typicode.com/posts/3
+Qual é o “Method” que usaste?
+RESPOSTA: DELETE
+
+
+
+
+========================================================================
+FASE 2: Rick and Morty API
+URL base: https://rickandmortyapi.com/api
+Documentação: https://rickandmortyapi.com/documentation (vê as secções sobre REST e paginação)
+========================================================================
+
+
+
+
+2.1. Faz um pedido para obter as informações do personagem com o ID 2:
+Qual é o URL que usaste?
+RESPOSTA: https://rickandmortyapi.com/api/character/2
+Qual é o seu nome?
+RESPOSTA: Morty Smith
+Qual é o seu estado atual ("status")?
+RESPOSTA: Alive
+
+
+2.2. Aplica um filtro através de parâmetros de pesquisa (Query Parameters) para procurar personagens com o nome "Rick". Olha para o nó de metadados "info":
+Qual é o número total de personagens que coincidem com o critério?
+RESPOSTA: 107
+Quantas páginas de resultados existem no total?
+RESPOSTA: 6
+
+
+2.3. Refina a pesquisa anterior combinando múltiplos parâmetros: procura por personagens com o nome "Rick" que estejam simultaneamente mortos ("Dead"):
+Quantos personagens cumprem estes critérios no total?
+RESPOSTA: 54
+Qual é o nome do primeiro resultado?
+RESPOSTA: Adjudicator Rick
+
+
+2.4. Faz a mesma pesquisa de personagens, mas para aceder à página 2 de resultados:
+Qual é o URL que usaste?
+RESPOSTA: https://rickandmortyapi.com/api/character/?page=2&name=rick&status=dead
+Qual é o nome do primeiro personagem que aparece nesta página?
+RESPOSTA: Rick Sanchez
+
+
+2.5. Obtém os detalhes do personagem com o ID 3:
+Em quantos episódios aparece no total?
+RESPOSTA: 51
+Qual é o URL do primeiro episódio em que aparece?
+RESPOSTA: https://rickandmortyapi.com/api/episode/6
+Qual é o nome desse episódio?
+RESPOSTA: Rick Potion #9
+
+
+2.6. Procura os detalhes da personagem ID 100:
+Qual é o nome do seu local de origem ("origin.name")?
+RESPOSTA: Anatomy Park
+Qual é o nome da sua localização atual ("location.name")?
+RESPOSTA:  Anatomy Park
+
+
+2.7. Segue o URL correspondente ao local de origem do personagem com o ID 100 efetuando um novo pedido:
+Qual é o tipo desse local?
+RESPOSTA: Microverse
+Qual é a sua dimensão?
+RESPOSTA: Dimension C-137
+Quantos residentes estão listados nessa localização?
+RESPOSTA: 13
+
+
+
+
+========================================================================
+FASE 3: PokeAPI
+URL base: https://pokeapi.co/api/v2
+Guia: https://pokeapi.co
+Dica: Repara que nesta API, muitos endpoints aceitam nomes como se fossem IDs (uma escolha dos desenvolvedores que acrescenta conveniência e é possível porque cada pokémon, por exemplo, tem um nome único)
+========================================================================
+
+
+
+
+3.1. Faz um pedido para obter os dados do pokémon com o ID 1:
+Qual é o URL que usaste?
+RESPOSTA: https://pokeapi.co/api/v2/pokemon/1
+Qual é o peso (“weight”) deste pokémon?
+RESPOSTA: 69
+Qual seria o URL alternativo que gera a mesma resposta?
+RESPOSTA: https://pokeapi.co/api/v2/pokemon/bulbasaur
+
+
+3.2. Faz um pedido simples para listar pokémons sem parâmetros de paginação:
+Qual é o URL que usaste?
+RESPOSTA: https://pokeapi.co/api/v2/pokemon
+Quantos resultados vêm por omissão numa página?
+RESPOSTA: 20
+Qual é o valor total de registos disponíveis na API?
+RESPOSTA: 1351
+Qual é o URL para aceder à página seguinte?
+RESPOSTA: https://pokeapi.co/api/v2/pokemon?offset=20&limit=20
+
+
+3.3. Usa os parâmetros de paginação ("limit" e "offset") para simular uma "página 2", em que cada página tem 10 pokémons (ou seja, os resultados do 11.º ao 20.º):
+Qual é o URL que usaste?
+RESPOSTA: https://pokeapi.co/api/v2/pokemon?limit=10&offset=10
+Qual é o primeiro pokémon dessa página?
+RESPOSTA: caterpie
+Qual é o URL para aceder à página anterior?
+RESPOSTA: https://pokeapi.co/api/v2/pokemon?offset=0&limit=10
+
+
+3.4. Sabendo a espécie (“species”) de um pokémon, podes descobrir a partir de que pokémon evolui ("evolves_from_species"):
+Qual é o URL para aceder à espécie do pokémon “pikachu”?
+RESPOSTA: https://pokeapi.co/api/v2/pokemon-species/pikachu
+A partir de que espécie evolui este pokémon?
+RESPOSTA: pichu
