@@ -1,22 +1,20 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using projetoNovo.Data;
 using projetoNovo.Models;
 
 namespace projetoNovo.Controllers;
 
 public class HomeController : Controller
 {
-    private static readonly List<Produto> _produtos = ListaProdutos.ObterProdutos();
-    private static int _proximoId = _produtos.Count > 0 ? _produtos.Max(p => p.Id) + 1 : 1;
-
     [HttpGet]
     public IActionResult Index(string? termo, bool verTodos = false)
     {
         List<Produto> produtosFiltrados = new List<Produto>();
 
-        if (!string.IsNullOrWhiteSpace(termo))
+        if (termo != null && termo != "")
         {
-            foreach (var produto in _produtos)
+            foreach (var produto in DadosProdutos.Produtos)
             {
                 if (produto.Nome != null &&
                     produto.Nome.Contains(termo, StringComparison.OrdinalIgnoreCase))
@@ -27,7 +25,7 @@ public class HomeController : Controller
         }
         else
         {
-            produtosFiltrados = _produtos;
+            produtosFiltrados = DadosProdutos.Produtos;
         }
 
         return View(produtosFiltrados);
@@ -40,94 +38,158 @@ public class HomeController : Controller
         return View();
     }
 
-   // /Home/Criar (POST)
-[HttpPost]
-[ActionName("Criar")]
-public IActionResult CriarConfirmar(int id, Produto produto)
-{
-    if (!ModelState.IsValid)
+    // /Home/Criar (POST)
+    [HttpPost]
+    [ActionName("Criar")]
+    public IActionResult CriarConfirmar(int id, Produto produto)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(produto);
+        }
+
+        produto.Id = DadosProdutos.GerarProximoId(id);
+        DadosProdutos.Produtos.Add(produto);
+
+        return RedirectToAction("Index", new { verTodos = true });
+    }
+
+    [HttpGet]
+    public IActionResult Editar(int id)
+    {
+        var produto = DadosProdutos.Produtos.FirstOrDefault(p => p.Id == id);
+        if (produto == null)
+        {
+            return NotFound();
+        }
+
         return View(produto);
     }
 
-    if (id > 0 && !_produtos.Any(p => p.Id == id))
+    [HttpPost]
+    public IActionResult Editar(int id, Produto produtoAtualizado)
     {
-        produto.Id = id;
-        if (id >= _proximoId)
+        if (id != produtoAtualizado.Id)
         {
-            _proximoId = id + 1;
+            return BadRequest();
         }
+
+        if (!ModelState.IsValid)
+        {
+            return View(produtoAtualizado);
+        }
+
+        var existente = DadosProdutos.Produtos.FirstOrDefault(p => p.Id == id);
+        if (existente == null)
+        {
+            return NotFound();
+        }
+
+        existente.Nome = produtoAtualizado.Nome;
+        existente.Preco = produtoAtualizado.Preco;
+
+        return RedirectToAction("Index", new { verTodos = true });
     }
-    else
+
+    [HttpGet]
+    public IActionResult Apagar(int id)
     {
-        produto.Id = _proximoId++;
+        var produto = DadosProdutos.Produtos.FirstOrDefault(p => p.Id == id);
+        if (produto == null)
+        {
+            return NotFound();
+        }
+
+        return View(produto);
     }
 
-    _produtos.Add(produto);
-
-    return RedirectToAction("Index", new { verTodos = true });
-}
-
-[HttpGet]
-public IActionResult Editar(int id)
-{
-    var produto = _produtos.FirstOrDefault(p => p.Id == id);
-    if (produto == null)
+    [HttpPost, ActionName("Apagar")]
+    public IActionResult ConfirmarApagar(int id)
     {
-        return NotFound();
+        var produto = DadosProdutos.Produtos.FirstOrDefault(p => p.Id == id);
+        if (produto != null)
+        {
+            DadosProdutos.Produtos.Remove(produto);
+        }
+
+        return RedirectToAction("Index", new { verTodos = true });
     }
 
-    return View(produto);
-}
+    // ================= API PRODUTOS DENTRO DO HOMECONTROLLER =================
 
-[HttpPost]
-public IActionResult Editar(int id, Produto produtoAtualizado)
-{
-    if (id != produtoAtualizado.Id)
+    // GET: api/produtos
+    [HttpGet("api/produtos")]
+    public IActionResult ApiGetTodos()
     {
-        return BadRequest();
+        return Ok(DadosProdutos.Produtos);
     }
 
-    if (!ModelState.IsValid)
+    // GET: api/produtos/1
+    [HttpGet("api/produtos/{id}")]
+    public IActionResult ApiGetPorId(int id)
     {
-        return View(produtoAtualizado);
+        var produto = DadosProdutos.Produtos.FirstOrDefault(p => p.Id == id);
+
+        if (produto == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(produto);
     }
 
-    var existente = _produtos.FirstOrDefault(p => p.Id == id);
-    if (existente == null)
+    // POST: api/produtos
+    [HttpPost("api/produtos")]
+    public IActionResult ApiCriar([FromBody] Produto produto)
     {
-        return NotFound();
+        if (produto == null || produto.Nome == null || produto.Nome == "")
+        {
+            return BadRequest("O nome é obrigatório.");
+        }
+
+        produto.Id = DadosProdutos.GerarProximoId(produto.Id);
+        DadosProdutos.Produtos.Add(produto);
+
+        return Created($"/api/produtos/{produto.Id}", produto);
     }
 
-    existente.Nome = produtoAtualizado.Nome;
-    existente.Preco = produtoAtualizado.Preco;
-
-    return RedirectToAction("Index", new { verTodos = true });
-}
-
-[HttpGet]
-public IActionResult Apagar(int id)
-{
-    var produto = _produtos.FirstOrDefault(p => p.Id == id);
-    if (produto == null)
+    // PUT: api/produtos/4
+    [HttpPut("api/produtos/{id}")]
+    public IActionResult ApiAtualizar(int id, [FromBody] Produto produtoAtualizado)
     {
-        return NotFound();
+        if (produtoAtualizado == null || produtoAtualizado.Nome == null || produtoAtualizado.Nome == "")
+        {
+            return BadRequest("O nome é obrigatório.");
+        }
+
+        var existente = DadosProdutos.Produtos.FirstOrDefault(p => p.Id == id);
+
+        if (existente == null)
+        {
+            return NotFound();
+        }
+
+        existente.Nome = produtoAtualizado.Nome;
+        existente.Preco = produtoAtualizado.Preco;
+
+        return Ok(existente);
     }
 
-    return View(produto);
-}
-
-[HttpPost, ActionName("Apagar")]
-public IActionResult ConfirmarApagar(int id)
-{
-    var produto = _produtos.FirstOrDefault(p => p.Id == id);
-    if (produto != null)
+    // DELETE: api/produtos/4
+    [HttpDelete("api/produtos/{id}")]
+    public IActionResult ApiApagar(int id)
     {
-        _produtos.Remove(produto);
-    }
+        var produto = DadosProdutos.Produtos.FirstOrDefault(p => p.Id == id);
 
-    return RedirectToAction("Index", new { verTodos = true });
-}
+        if (produto == null)
+        {
+            return NotFound();
+        }
+
+        DadosProdutos.Produtos.Remove(produto);
+
+        return NoContent();
+    }
 
     public IActionResult Mulheres()
     {

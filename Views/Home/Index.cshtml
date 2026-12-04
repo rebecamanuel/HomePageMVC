@@ -32,6 +32,25 @@
         </div>
     </div>
 
+    <!-- Produto em destaque aleatório via fetch() -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-10 col-lg-8">
+            <section id="destaque-produto" class="card shadow-sm p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h2 class="h5 fw-bold mb-0">Produto em destaque</h2>
+                    <span id="destaque-id" class="badge bg-secondary-subtle text-secondary-emphasis"></span>
+                </div>
+                <p id="destaque-nome" class="h6 fw-semibold mb-1">A carregar produto...</p>
+                <p id="destaque-preco" class="text-primary fw-bold mb-3"></p>
+                <div>
+                    <button type="button" id="btn-novo-destaque" class="btn btn-sm btn-outline-primary fw-semibold">
+                        Sortear outro produto
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
     @if (mostrarListaNoTopo)
     {
         <section class="top-products-box mb-5 shadow-sm">
@@ -163,3 +182,5 @@
     </section>
 
 </div>
+
+<script src="~/js/destaque-produto.js"></script>
